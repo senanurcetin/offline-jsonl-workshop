@@ -851,5 +851,35 @@ class SpecificRejectionMessageTests(unittest.TestCase):
         self.assertEqual(self.message(b'{"a":1} trailing\n'), "Line 1: invalid JSON")
 
 
+class InteractiveStdinHintTests(unittest.TestCase):
+    """Issue #64: print a stderr hint when waiting on an interactive TTY stdin."""
+
+    def test_tty_stdin_prints_stderr_hint_and_keeps_json_stdout(self):
+        class FakeTTYStdin:
+            def __init__(self, payload: bytes) -> None:
+                self.buffer = io.BytesIO(payload)
+
+            def isatty(self) -> bool:
+                return True
+
+        from unittest.mock import patch
+
+        stdout_buf = io.StringIO()
+        stderr_buf = io.StringIO()
+        fake_stdin = FakeTTYStdin(b'{"a":1}\n')
+        with (
+            patch.object(sys, "stdin", fake_stdin),
+            patch.object(sys, "stdout", stdout_buf),
+            patch.object(sys, "stderr", stderr_buf),
+        ):
+            rc = jsonl_utf8_guard.main([])
+
+        self.assertEqual(rc, 0)
+        self.assertEqual(json.loads(stdout_buf.getvalue()), {"status": "ok", "records": 1, "max_bytes": 65536})
+        hint = stderr_buf.getvalue()
+        self.assertIn("stdin", hint)
+        self.assertIn("--input", hint)
+
+
 if __name__ == "__main__":
     unittest.main()

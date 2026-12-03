@@ -260,6 +260,11 @@ def _report_for(source: BinaryIO, args: argparse.Namespace) -> dict[str, Any]:
 
 def _build_report(args: argparse.Namespace) -> dict[str, Any]:
     if args.input is None or args.input == "-":
+        if sys.stdin.isatty():
+            print(
+                "Reading JSONL from stdin; press Ctrl-D (Ctrl-Z then Enter on Windows) to finish, or pass --input FILE.",
+                file=sys.stderr,
+            )
         return _report_for(sys.stdin.buffer, args)
     path = Path(args.input)
     if path.is_dir():

@@ -6,6 +6,7 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ### Added
 - `--max-errors N` for `jsonl_utf8_guard.py --report-all`: lists at most `N` errors instead of 100 (`"truncated": true` still marks a longer list, exit code stays `2`). `N` must be a positive integer, and the option is a usage error without `--report-all` (#63).
+- `jsonl_utf8_guard.py` prints a one-line hint on stderr when it reads JSONL from an interactive terminal (no `--input`, or `--input -`), so it no longer looks hung. The JSON on stdout is unchanged (#64).
 
 ## [0.3.0] - 2026-11-20
 

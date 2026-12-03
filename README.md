@@ -103,6 +103,7 @@ Thanks to everyone who has improved this workshop:
 - [@ashenthefox](https://github.com/ashenthefox): a clear, cross-platform error when `--input` is a directory (#67).
 - [@Daytonrad](https://github.com/Daytonrad): `--input -` reads standard input, while `./-` still opens a file named `-` (#68).
 - [@susheelg1197](https://github.com/susheelg1197): `--max-errors N` to control how many errors `--report-all` lists (#69).
+- [@Aadithya-kl](https://github.com/Aadithya-kl): a stderr hint when the guard waits for JSONL on an interactive terminal (#70).
 
 Want to join them? Issues labelled [good first issue](https://github.com/senanurcetin/offline-jsonl-workshop/issues?q=is%3Aopen+label%3A%22good+first+issue%22) have a reproduction and a definition of done, and questions are welcome in [Discussions](https://github.com/senanurcetin/offline-jsonl-workshop/discussions). See [CONTRIBUTING.md](CONTRIBUTING.md).
 

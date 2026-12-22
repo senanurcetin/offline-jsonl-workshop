@@ -7,6 +7,8 @@
 
 A small, dependency-free, offline Python workshop that shows why a byte limit must count UTF-8 bytes rather than Unicode characters, using a strict JSONL validator and an automated red → green regression demo. Türkçe özet [aşağıda](#türkçe).
 
+Maintained by [Senanur Çetin](https://senanur-cetin.vercel.app/). [Projects and case studies](https://senanur-cetin.vercel.app/projects).
+
 ## At a glance
 
 - 🚀 is **1** Unicode character but **4** UTF-8 bytes; a limit declared in bytes must check the latter.
